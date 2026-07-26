@@ -38,13 +38,16 @@ const Navbar = () => {
                 <span>Home</span>
               </Link>
               
-              <Link
-                to="/books"
-                className="text-amber-100 hover:bg-amber-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium flex items-center space-x-1"
-              >
-                <FiBook />
-                <span>All Books</span>
-              </Link>
+              {/* 🔥 MY BOOKS - ONLY FOR NON-ADMINS */}
+              {!isAdmin && (
+                <Link
+                  to="/books"
+                  className="text-amber-100 hover:bg-amber-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium flex items-center space-x-1"
+                >
+                  <FiBook />
+                  <span>My Books</span>
+                </Link>
+              )}
 
               {isAdmin ? (
                 <>
@@ -105,13 +108,16 @@ const Navbar = () => {
               Home
             </Link>
             
-            <Link
-              to="/books"
-              className="text-amber-100 hover:bg-amber-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-              onClick={() => setIsOpen(false)}
-            >
-              All Books
-            </Link>
+            {/* 🔥 MY BOOKS - ONLY FOR NON-ADMINS (MOBILE TOO) */}
+            {!isAdmin && (
+              <Link
+                to="/books"
+                className="text-amber-100 hover:bg-amber-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium"
+                onClick={() => setIsOpen(false)}
+              >
+                My Books
+              </Link>
+            )}
 
             {isAdmin ? (
               <>
